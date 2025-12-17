@@ -390,10 +390,10 @@ export async function cancelBooking(
 }
 
 // Check if a booking can be cancelled with refund
-export function canCancelWithRefund(checkInDate: string | Date): {
+export async function canCancelWithRefund(checkInDate: string | Date): Promise<{
   eligible: boolean;
   daysUntilCheckIn: number;
-} {
+}> {
   const checkIn = new Date(checkInDate);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
